@@ -1,0 +1,30 @@
+@page "/registro"
+<PageTitle>Registro</PageTitle>
+
+<h3>Formulario de Registro</h3>
+
+<EditForm Model="@registro" OnValidSubmit="Registrar">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <InputText @bind-Value="registro.Nombre" placeholder="Nombre" />
+    <InputDate @bind-Value="registro.Fecha" />
+    <button type="submit">Registrar</button>
+</EditForm>
+
+@code {
+    private Registro registro = new Registro();
+
+    private void Registrar()
+    {
+        Console.WriteLine($"Registrado: {registro.Nombre} en {registro.Fecha}");
+    }
+
+    public class Registro
+    {
+        [Required]
+        public string Nombre { get; set; }
+        [Required]
+        public DateTime Fecha { get; set; }
+    }
+}

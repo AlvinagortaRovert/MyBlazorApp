@@ -1,0 +1,27 @@
+@page "/asistencia"
+<PageTitle>Asistencia</PageTitle>
+
+<h3>Registro de Asistencia</h3>
+<input @bind="nombre" placeholder="Tu nombre" />
+<button @onclick="RegistrarAsistencia">Registrar</button>
+
+<ul>
+    @foreach (var persona in asistentes)
+    {
+        <li>@persona</li>
+    }
+</ul>
+
+@code {
+    private string nombre;
+    private List<string> asistentes = new();
+
+    private void RegistrarAsistencia()
+    {
+        if (!string.IsNullOrWhiteSpace(nombre))
+        {
+            asistentes.Add(nombre);
+            nombre = string.Empty;
+        }
+    }
+}

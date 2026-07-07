@@ -1,0 +1,24 @@
+@code {
+    private Event evento = new Event { Nombre = "Concierto", Fecha = DateTime.Now, Lugar = "Auditorio" };
+
+    private void Guardar()
+    {
+        Console.WriteLine($"Evento guardado: {evento.Nombre}, {evento.Fecha}, {evento.Lugar}");
+    }
+}
+
+<h3>Event Card</h3>
+<p>Nombre: <input @bind="evento.Nombre" /></p>
+<p>Fecha: <input type="date" @bind="evento.Fecha" /></p>
+<p>Lugar: <input @bind="evento.Lugar" /></p>
+
+<button @onclick="Guardar">Guardar</button>
+
+@code {
+    public class Event
+    {
+        public string Nombre { get; set; }
+        public DateTime Fecha { get; set; }
+        public string Lugar { get; set; }
+    }
+}
